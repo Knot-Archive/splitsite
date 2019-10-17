@@ -11,7 +11,7 @@ pipeline {
         stage('ansible playbook'){
             steps {
                 echo 'start deploy'
-                sh 'http://deploy.example.invalid:5000/deployment-removed'
+                sh 'https://deploy.example.invalid/'
             }
         }
     }
