@@ -14,13 +14,13 @@ from worker import conn
 
 from stop_word import stops
 
-os.environ['DATABASE_URL'] = 'postgresql://localhost:5432/splitsite'
-os.environ['APP_SETTINGS'] = 'config.DevelopmentConfig'
 os.environ['LC_ALL'] = 'zh_CN.UTF-8'
 os.environ['LANG'] = 'zh_CN.UTF-8'
 
 app = Flask(__name__)
-app.config.from_object(os.environ['APP_SETTINGS'])
+app.config.from_object(os.environ.get('APP_SETTINGS', 'config.ProductionConfig'))
+if not app.config['SECRET_KEY']:
+    raise RuntimeError('Set SECRET_KEY before starting splitsite.')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = True
 db = SQLAlchemy(app)
 q = Queue(connection=conn)
