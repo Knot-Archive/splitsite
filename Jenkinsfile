@@ -11,7 +11,12 @@ pipeline {
         stage('ansible playbook'){
             steps {
                 echo 'start deploy'
-                sh 'https://deploy.example.invalid/'
+                withCredentials([string(credentialsId: 'splitsite-deploy-url', variable: 'DEPLOY_URL')]) {
+                    sh '''
+                        set +x
+                        curl --fail --silent --output /dev/null "$DEPLOY_URL"
+                    '''
+                }
             }
         }
     }
